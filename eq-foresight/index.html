@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eq Foresight — AI-drevet hypoglykæmi-forudsigelse</title>
-    <meta name="description" content="Eq Foresight forudsiger hypoglykæmi hos type 1-diabetikere 30 minutter før det sker — en kaskade af CoreML-modeller der kører fuldt on-device.">
+    <meta name="description" content="Eq Foresight advarer om hypoglykæmi hos type 1-diabetikere, før blodsukkeret bliver lavt. En kaskade af CoreML-modeller, der kører på telefonen, evalueret på 286 personer uden for træningsdata.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Eq Foresight — AI-drevet hypoglykæmi-forudsigelse">
-    <meta property="og:description" content="Eq Foresight forudsiger hypoglykæmi hos type 1-diabetikere 30 minutter før det sker — en kaskade af CoreML-modeller der kører fuldt on-device.">
+    <meta property="og:description" content="Eq Foresight advarer om hypoglykæmi hos type 1-diabetikere, før blodsukkeret bliver lavt. En kaskade af CoreML-modeller, der kører på telefonen, evalueret på 286 personer uden for træningsdata.">
     <meta property="og:url" content="https://zefia.dk/eq-foresight/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Eq Foresight — AI-drevet hypoglykæmi-forudsigelse">
-    <meta name="twitter:description" content="AI-drevet forudsigelse af hypoglykæmi — 30 minutter før det sker.">
+    <meta name="twitter:description" content="Varsling af hypoglykæmi på telefonen, før blodsukkeret bliver lavt.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230B63CE%22/><path d=%22M6 19l5-8 4 5 6-10 4 6%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -287,7 +287,7 @@
         .limitations { padding: 88px 0; background: var(--gray-100); }
         .limit-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
             margin-top: 44px;
         }
@@ -348,6 +348,7 @@
                 <li><a href="#features">Funktioner</a></li>
                 <li><a href="#how">Sådan virker det</a></li>
                 <li><a href="#architecture">Arkitektur</a></li>
+                <li><a href="#evaluering">Evaluering</a></li>
                 <li><a href="#privacy">Privatliv</a></li>
                 <li><a href="../">← Portefølje</a></li>
             </ul>
@@ -363,7 +364,7 @@
         <div class="meta-row">
             <span>Soloprojekt</span><span>iOS 17+</span><span>Under aktiv udvikling</span>
         </div>
-        <h1>AI-varsling<br>30 minutter før det sker</h1>
+        <h1>Varsling før<br>blodsukkeret bliver lavt</h1>
         <p class="hero-sub">Eq Foresight kombinerer HealthKit, CGM-data og en kaskade af CoreML-modeller for at forudsige hypoglykæmi, før symptomerne opstår — fuldt on-device, uden cloud og uden abonnement.</p>
         <div class="cta-group">
             <a href="#how" class="btn btn-blue">Se hvordan det virker</a>
@@ -427,8 +428,8 @@
                 <div class="stat-label">Features pr. forudsigelse</div>
             </div>
             <div>
-                <div class="stat-value">&lt;50ms</div>
-                <div class="stat-label">On-device inferenstid</div>
+                <div class="stat-value">15 min</div>
+                <div class="stat-label">Median varsel før hypo (testsæt)</div>
             </div>
             <div>
                 <div class="stat-value">0</div>
@@ -579,7 +580,35 @@
             </div>
             <div class="cs-item">
                 <span class="cs-label">Resultat</span>
-                <p>4 kalibrerede CoreML-modeller der kører under 50ms on-device, med et eskalerende alarmsystem med indbygget hysterese, så det ikke spammer med falske advarsler.</p>
+                <p>4 CoreML-modeller og et eskalerende alarmsystem med hysterese, så samme fald ikke udløser en stribe advarsler. Evalueringen i december 2026 viste en gevinst over en simpel CGM-grænse hen over døgnet, men ikke om natten (se nedenfor).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── EVALUATION ── -->
+<section class="casestudy" id="evaluering">
+    <div class="container">
+        <div class="section-head">
+            <h2>Evaluering, december 2026</h2>
+            <p>Sammenlignet med en simpel CGM-grænse, der giver lige så mange falske alarmer</p>
+        </div>
+        <div class="casestudy-grid">
+            <div class="cs-item">
+                <span class="cs-label">Metode</span>
+                <p>Design, mål og alarmgrænser blev låst, før testdata blev åbnet. En hypo tæller som fanget, hvis alarmen er aktiv 30 til 5 minutter før CGM falder under 70 mg/dL. Testsættet er 286 personer (AZT1D, PEDAP og Loop), som ikke indgik i træningen. Usikkerheden er 95 %-intervaller fra bootstrap på personer.</p>
+            </div>
+            <div class="cs-item">
+                <span class="cs-label">Hele døgnet</span>
+                <p>Kaskaden fanger 95,2 % af hypoerne mod 90,5 % for CGM-grænsen, en forskel på 4,7 procentpoint (4,1 til 5,3). Median varsel er 15 minutter mod 10, og kaskaden giver lidt færre falske alarmer pr. nat (0,34 mod 0,36). På 37 serier fra to eksterne datasæt er forskellen 8,4 procentpoint.</p>
+            </div>
+            <div class="cs-item">
+                <span class="cs-label">Om natten</span>
+                <p>For hypoer om natten (kl. 23 til 7) fanger kaskaden det samme som CGM-grænsen: −0,1 procentpoint (−0,5 til 0,3). Natanalysen blev lagt til efter de første resultater. Natten er dér, hvor en forudsigelse er mest værd, og hvor modellerne endnu ikke gør det bedre end en simpel regel.</p>
+            </div>
+            <div class="cs-item">
+                <span class="cs-label">Sengetid (forskningsspor)</span>
+                <p>En separat LightGBM-model ser på aftenens CGM kl. 23 og vurderer, hvilke af personens egne nætter der ender med hypo før kl. 7. Den slår en simpel regel i ekstern Control-IQ-data, hos ældre voksne (AIDE T1D) og hos børn (CLVer), men ikke i Loop-data. Modellen er ikke en del af appen.</p>
             </div>
         </div>
     </div>
@@ -650,11 +679,15 @@
         <div class="limit-grid">
             <div class="limit-item">
                 <span class="limit-label">Wearable-data</span>
-                <p>Modellen er overvejende trænet på data uden puls/skridt fra smartwatches — brugere med wearables kan opleve mindre præcise forudsigelser, indtil modellen retrænes med mere af den datatype.</p>
+                <p>96 % af træningsdata har ingen puls eller skridt. Derfor er de slået fra som modelinput. Appen viser dem stadig, men de påvirker ikke risikoen, før modellen er trænet på mere af den slags data.</p>
             </div>
             <div class="limit-item">
-                <span class="limit-label">Generalisering</span>
-                <p>Præcisionen falder en smule på helt nye, aldrig-sete patientpopulationer sammenlignet med træningsdata — forventeligt for ML-modeller, men værd at være transparent om.</p>
+                <span class="limit-label">Falske alarmer</span>
+                <p>Alarmgrænserne blev valgt til et loft for falske alarmer pr. nat. På de 286 nye personer blev loftet overskredet: fx 0,74 pr. nat for 30-minuttersmodellen, hvor loftet var 0,5. Det gælder også CGM-grænsen (0,79).</p>
+            </div>
+            <div class="limit-item">
+                <span class="limit-label">Gemte data, ikke brugere</span>
+                <p>Alle tal kommer fra gemte CGM-forløb, ikke fra personer, der har brugt appen. Kaskadens kalibrering er ikke målt på testsættet, så risikoprocenten er ikke valideret som en sandsynlighed.</p>
             </div>
             <div class="limit-item">
                 <span class="limit-label">Opdateringer</span>
