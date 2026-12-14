@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anders Juul Madsen — iOS &amp; Health-Tech Engineering</title>
-<meta name="description" content="Portefølje: kliniske iOS-produkter der kombinerer hardware-sensorer og on-device AI. Zefia (KOL-monitorering) og Eq Foresight (hypoglykæmi-forudsigelse).">
+<meta name="description" content="Portefølje: iOS-prototyper til sundhed med sensordata og on-device AI. Zefia (KOL-monitorering) og Eq Foresight (hypoglykæmi-forudsigelse).">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Anders Juul Madsen — iOS & Health-Tech Engineering">
-<meta property="og:description" content="Kliniske iOS-produkter der kombinerer hardware-sensorer og on-device AI. Zefia (KOL-monitorering) og Eq Foresight (hypoglykæmi-forudsigelse).">
+<meta property="og:description" content="iOS-prototyper til sundhed med sensordata og on-device AI. Zefia (KOL-monitorering) og Eq Foresight (hypoglykæmi-forudsigelse).">
 <meta property="og:url" content="https://zefia.dk/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Anders Juul Madsen — iOS & Health-Tech Engineering">
-<meta name="twitter:description" content="Kliniske iOS-produkter der kombinerer hardware-sensorer og on-device AI.">
+<meta name="twitter:description" content="iOS-prototyper til sundhed med sensordata og on-device AI.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2333415C%22/><text x=%2216%22 y=%2222%22 font-family=%22ui-monospace,monospace%22 font-size=%2214%22 fill=%22white%22 text-anchor=%22middle%22>AJ</text></svg>">
 <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -213,7 +213,7 @@
 <section class="hero">
     <div class="container">
         <h1>Anders Juul Madsen</h1>
-        <p class="tagline">Jeg bygger kliniske iOS-produkter der kombinerer hardware-sensorer og on-device AI til at opdage sundhedsrisici, før de bliver akutte — uden at sende patientdata til skyen.</p>
+        <p class="tagline">Jeg bygger iOS-prototyper til sundhed, der bruger sensordata og on-device AI til at opdage risici tidligt, uden at sende patientdata til skyen.</p>
 
         <svg class="waveform" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0,32 L120,32 L136,32 L148,8 L160,56 L172,20 L184,32 L220,32 L420,32 L438,26 C460,14 480,14 500,26 C520,38 540,38 560,26 L600,32 L800,32" />
@@ -231,10 +231,10 @@
 
             <a href="zefia/" class="project-card">
                 <div class="project-tags">
-                    <span>iOS</span><span>BLE-hardware</span><span>Klinisk motor</span>
+                    <span>iOS</span><span>BLE</span><span>GLI-2012/GOLD</span>
                 </div>
                 <h3>Zefia</h3>
-                <p>KOL opdages ofte for sent, fordi spirometri kræver et klinikbesøg. Zefia flytter målingen hjem: en pen-formet enhed kombinerer spirometri og VOC-breathomics, valideret mod GLI-2012/GOLD 2025 og bygget til EU MDR/IEC 62304.</p>
+                <p>KOL opdages ofte for sent, fordi spirometri kræver et klinikbesøg. Zefia er en prototype, der skal flytte målingen hjem: en iOS-app og en pen-formet enhed til spirometri og VOC-breathomics. Appen beregner GLI-2012-referenceværdier og GOLD 2025-gruppe. Enheden findes indtil videre som CAD-model.</p>
                 <span class="project-go">Se projektet →</span>
             </a>
 
@@ -243,7 +243,7 @@
                     <span>iOS</span><span>CoreML</span><span>On-device AI</span>
                 </div>
                 <h3>Eq Foresight</h3>
-                <p>Hypoglykæmi hos type 1-diabetikere rammer ofte uden varsel. Eq Foresight advarer, før blodsukkeret bliver lavt, med 4 CoreML-modeller, der kører lokalt på telefonen. Testet på 286 personer uden for træningsdata: flere hypoer fanget end med en simpel CGM-grænse, med samme antal falske alarmer.</p>
+                <p>Hypoglykæmi hos type 1-diabetikere rammer ofte uden varsel. Eq Foresight advarer, før blodsukkeret bliver lavt, med 4 CoreML-modeller, der kører lokalt på telefonen. Testet på gemte CGM-data fra 286 personer, der ikke indgik i træningen: flere hypoer fanget end med en simpel CGM-grænse, med samme antal falske alarmer.</p>
                 <span class="project-go">Se projektet →</span>
             </a>
 
@@ -266,8 +266,8 @@
             </div>
             <div class="approach-item">
                 <span class="num">Fuld stack</span>
-                <h4>Hardware → ML → app</h4>
-                <p>Soloudviklet fra sensor/BLE-integration og modeltræning til SwiftUI, sikkerhed og denne side.</p>
+                <h4>CAD → ML → app</h4>
+                <p>Soloudviklet: enhedsdesign i CAD, BLE-klient og SwiftUI-app, modeltræning og evaluering, sikkerhed og denne side.</p>
             </div>
         </div>
     </div>

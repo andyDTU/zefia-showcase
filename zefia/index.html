@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zefia — Klinisk Lungemonitorering</title>
-    <meta name="description" content="Zefia kombinerer spirometri og VOC-breathomics i én pen-formet enhed. Præcis hjemmemonitorering af KOL med klinisk validerede referenceværdier.">
+    <title>Zefia · KOL-monitorering hjemme (prototype)</title>
+    <meta name="description" content="Zefia er en prototype til KOL-monitorering hjemme: en iOS-app og en pen-formet enhed (CAD-model) til spirometri og VOC-breathomics, med GLI-2012-referenceværdier og GOLD 2025.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Zefia — Klinisk Lungemonitorering">
-    <meta property="og:description" content="Zefia kombinerer spirometri og VOC-breathomics i én pen-formet enhed. Præcis hjemmemonitorering af KOL med klinisk validerede referenceværdier.">
+    <meta property="og:title" content="Zefia · KOL-monitorering hjemme (prototype)">
+    <meta property="og:description" content="Zefia er en prototype til KOL-monitorering hjemme: en iOS-app og en pen-formet enhed (CAD-model) til spirometri og VOC-breathomics, med GLI-2012-referenceværdier og GOLD 2025.">
     <meta property="og:url" content="https://zefia.dk/zefia/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Zefia — Klinisk Lungemonitorering">
+    <meta name="twitter:title" content="Zefia · KOL-monitorering hjemme (prototype)">
     <meta name="twitter:description" content="Hjemmemonitorering af KOL via spirometri og VOC-breathomics.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230F6E56%22/><path d=%22M6 13h14a3 3 0 10-3-3%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/><path d=%22M6 19h17a3 3 0 11-3 3%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>">
     <style>
@@ -433,7 +433,7 @@
         .limitations { padding: 88px 0; background: var(--gray-100); }
         .limit-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
             margin-top: 44px;
         }
@@ -506,7 +506,7 @@
                 <li><a href="#features">Funktioner</a></li>
                 <li><a href="#how">Sådan virker det</a></li>
                 <li><a href="#architecture">Arkitektur</a></li>
-                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#compliance">Standarder</a></li>
                 <li><a href="../">← Portefølje</a></li>
             </ul>
             <span class="nav-pill">iOS 17+</span>
@@ -519,10 +519,10 @@
     <div class="container">
         <span class="eyebrow">KOL-monitorering · GOLD 2025</span>
         <div class="meta-row">
-            <span>Soloprojekt</span><span>iOS 17+</span><span>Kernefunktioner implementeret</span>
+            <span>Soloprojekt</span><span>iOS 17+</span><span>App bygget</span><span>Enhed som CAD-model</span>
         </div>
-        <h1>Klinisk lungemonitorering<br>— direkte fra dit hjem</h1>
-        <p class="hero-sub">Zefia kombinerer spirometri og VOC-breathomics i én pen-formet enhed. Præcise måledata, klinisk validerede referenceværdier og automatisk risikovurdering.</p>
+        <h1>Lungefunktion målt<br>derhjemme</h1>
+        <p class="hero-sub">Zefia er en prototype, der skal kombinere spirometri og VOC-breathomics i én pen-formet enhed. iOS-appen er bygget, og enheden findes indtil videre som CAD-model. Referenceværdierne følger GLI-2012, men er endnu ikke krydstjekket mod de officielle ERS-data.</p>
         <div class="cta-group">
             <a href="#how" class="btn btn-green">Se hvordan det virker</a>
             <a href="#features" class="btn btn-ghost">Udforsk funktioner</a>
@@ -600,8 +600,8 @@
 <section class="features" id="features">
     <div class="container">
         <div class="section-head">
-            <h2>Professionelle kliniske funktioner</h2>
-            <p>Alle nødvendige måleværktøjer til effektiv hjemmemonitorering af KOL</p>
+            <h2>Funktioner i appen</h2>
+            <p>Det appen beregner ud fra en måling</p>
         </div>
         <div class="grid-4">
 
@@ -665,14 +665,14 @@
 <section class="how" id="how">
     <div class="container">
         <div class="section-head">
-            <h2>Tre enkle trin</h2>
-            <p>En komplet lungefunktionstest tager under fem minutter</p>
+            <h2>Tre trin</h2>
+            <p>Sådan er måleflowet tænkt, når enheden er bygget</p>
         </div>
         <div class="steps-grid">
             <div class="step">
                 <div class="step-num">1</div>
                 <h3>Forbind enheden</h3>
-                <p>Zefia-munddelen parrer automatisk via Bluetooth med din iPhone. Appen bekræfter forbindelsen og guider dig igennem de indledende spørgsmål.</p>
+                <p>Munddelen parres med iPhone via Bluetooth LE. Appen bekræfter forbindelsen og guider dig igennem de indledende spørgsmål.</p>
             </div>
             <div class="step">
                 <div class="step-num">2</div>
@@ -742,7 +742,7 @@
             </div>
             <div class="cs-item">
                 <span class="cs-label">Udfordring</span>
-                <p>GLI-2012-referenceværdier findes kun som publicerede tabeller, ikke en API. Jeg måtte selv implementere Catmull-Rom spline-interpolation for at reproducere de kliniske referencekurver præcist — og validere det med 13 dedikerede tests.</p>
+                <p>GLI-2012-referenceværdier findes kun som publicerede tabeller, ikke en API. Jeg implementerede selv Catmull-Rom spline-interpolation for at genskabe referencekurverne ud fra tabellerne, med 13 tests. Resultatet er en tilnærmelse, der skal krydstjekkes mod de officielle ERS-data.</p>
             </div>
             <div class="cs-item">
                 <span class="cs-label">Resultat</span>
@@ -756,8 +756,8 @@
 <section class="compliance" id="compliance">
     <div class="container">
         <div class="section-head">
-            <h2>Bygget til klinisk brug</h2>
-            <p>Arkitektur, kode og dokumentation bygget med disse standarder som fundament fra dag ét</p>
+            <h2>Standarder</h2>
+            <p>Arkitektur, kode og dokumentation er skrevet efter disse standarder. Intet er certificeret.</p>
         </div>
         <div class="badges">
             <div class="badge">
@@ -806,7 +806,7 @@
                 <div class="badge-dot"></div>
                 <div>
                     <div class="badge-name">AES-256-GCM</div>
-                    <div class="badge-sub">End-to-end kryptering</div>
+                    <div class="badge-sub">Kryptering af lagrede data</div>
                 </div>
             </div>
             <div class="badge">
@@ -829,6 +829,10 @@
             <p>Status i klartekst — ærlighed om hvad der mangler, ikke kun hvad der virker</p>
         </div>
         <div class="limit-grid">
+            <div class="limit-item">
+                <span class="limit-label">Hardware</span>
+                <p>Enheden findes kun som CAD-model. Der er ikke lavet målinger med den, så appens beregninger er kun testet på testdata.</p>
+            </div>
             <div class="limit-item">
                 <span class="limit-label">Verificering</span>
                 <p>GLI-2012-referenceværdierne er baseret på publicerede koefficienttabeller og bør krydstjekkes mod de officielle ERS spline-data før klinisk brug.</p>
